@@ -1,0 +1,85 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compile UMAT_PDALAC_CCX",
+            "type": "shell",
+            "command": "gfortran",
+            "args": [
+                "-c",
+                "-O2",
+                "-Wall",
+                "-Wno-unused-variable",
+                "-o",
+                "${workspaceFolder}/UMAT_PDALAC_CCX.o",
+                "${workspaceFolder}/UMAT_PDALAC_CCX.f90"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": {
+                "owner": "fortran",
+                "fileLocation": ["absolute"],
+                "pattern": {
+                    "regexp": "^(.+\\.f90):(\\d+):(\\d+):\\s+(.+)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "message": 4
+                }
+            }
+        },
+        {
+            "label": "Compile UMAT (debug build)",
+            "type": "shell",
+            "command": "gfortran",
+            "args": [
+                "-c",
+                "-g",
+                "-O0",
+                "-Wall",
+                "-Wextra",
+                "-fcheck=all",
+                "-fbacktrace",
+                "-ffpe-trap=invalid,overflow,zero",
+                "-o",
+                "${workspaceFolder}/UMAT_PDALAC_CCX_dbg.o",
+                "${workspaceFolder}/UMAT_PDALAC_CCX.f90"
+            ],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": {
+                "owner": "fortran",
+                "fileLocation": ["absolute"],
+                "pattern": {
+                    "regexp": "^(.+\\.f90):(\\d+):(\\d+):\\s+(.+)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "message": 4
+                }
+            }
+        },
+        {
+            "label": "Run compile_ccx.bat",
+            "type": "shell",
+            "command": "${workspaceFolder}/compile_ccx.bat",
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            }
+        }
+    ]
+}

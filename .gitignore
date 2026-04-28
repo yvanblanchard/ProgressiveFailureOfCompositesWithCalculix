@@ -1,0 +1,19 @@
+# Compiled object files
+*.o
+
+# DLL / shared libraries
+*.dll
+
+# CalculiX result/output files
+*.frd
+*.dat
+*.cvg
+*.sta
+*.12d
+
+# Claude settings
+.claude/
+
+# Python cache
+__pycache__/
+*.pyc
